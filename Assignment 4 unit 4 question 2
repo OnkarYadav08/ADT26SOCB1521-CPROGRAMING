@@ -1,0 +1,27 @@
+#include <stdio.h>
+
+union Data {
+    int i;
+    float f;
+    char c;
+};
+
+int main() {
+    union Data d;
+
+    printf("Size of union: %zu bytes\n\n", sizeof(d));
+
+    d.i = 65;
+    printf("After assigning integer (d.i = 65):\n");
+    printf("d.i = %d, d.c = %c\n\n", d.i, d.c); // Shares memory (65 is 'A' in ASCII)
+
+    d.f = 3.14;
+    printf("After assigning float (d.f = 3.14):\n");
+    printf("d.f = %.2f, d.i = %d (overwritten)\n\n", d.f, d.i);
+
+    d.c = 'Z';
+    printf("After assigning char (d.c = 'Z'):\n");
+    printf("d.c = %c, d.f = %.2f (corrupted)\n", d.c, d.f);
+
+    return 0;
+}
