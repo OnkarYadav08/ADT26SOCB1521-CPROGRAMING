@@ -1,0 +1,18 @@
+#include <stdio.h>
+
+int main() {
+    int num = 25;
+    int *ptr = &num; // Initialize pointer with address of num
+
+    // Display using variable
+    printf("Using Variable:\n");
+    printf("Value of num: %d\n", num);
+    printf("Address of num: %p\n\n", (void*)&num);
+
+    // Display using pointer
+    printf("Using Pointer:\n");
+    printf("Value of num: %d\n", *ptr);
+    printf("Address of num: %p\n", (void*)ptr);
+
+    return 0;
+}
