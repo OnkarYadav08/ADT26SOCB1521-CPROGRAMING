@@ -1,0 +1,44 @@
+#include <stdio.h>
+
+int main() {
+    int rows, cols, i, j;
+
+    printf("Enter the number of rows and columns: ");
+    scanf("%d %d", &rows, &cols);
+
+    int matA[rows][cols], matB[rows][cols], sum[rows][cols];
+
+    // Read first matrix
+    printf("\nEnter elements of First Matrix:\n");
+    for (i = 0; i < rows; i++) {
+        for (j = 0; j < cols; j++) {
+            scanf("%d", &matA[i][j]);
+        }
+    }
+
+    // Read second matrix
+    printf("\nEnter elements of Second Matrix:\n");
+    for (i = 0; i < rows; i++) {
+        for (j = 0; j < cols; j++) {
+            scanf("%d", &matB[i][j]);
+        }
+    }
+
+    // Perform matrix addition
+    for (i = 0; i < rows; i++) {
+        for (j = 0; j < cols; j++) {
+            sum[i][j] = matA[i][j] + matB[i][j];
+        }
+    }
+
+    // Display resultant matrix
+    printf("\nResultant Matrix after Addition:\n");
+    for (i = 0; i < rows; i++) {
+        for (j = 0; j < cols; j++) {
+            printf("%d\t", sum[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
